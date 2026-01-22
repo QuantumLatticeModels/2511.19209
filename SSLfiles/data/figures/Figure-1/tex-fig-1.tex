@@ -1,0 +1,51 @@
+\begin{tikzpicture}
+
+% Two thick horizontal lines with time labels on the right
+\draw[thick] (-0.5,0) -- (6.5,0) node[right] {$t=0$};
+\draw[thick] (-0.5,4.3) -- (6.5,4.3) node[right] {$t=\beta$};
+
+% Several thin vertical lines representing evolution
+\foreach \x in {0,1,2,3,4,5,6}
+    \draw[thin] (\x,0) -- (\x,4.3);
+
+% Labels for lattice sites under the lower line
+\node[below] at (0,0) {$\cdots$};
+\node[below] at (1,0) {$i-2$};
+\node[below] at (2,0) {$i-1$};
+\node[below] at (3,0) {$i$};
+\node[below] at (4,0) {$i+1$};
+\node[below] at (5,0) {$i+2$};
+\node[below] at (6,0) {$\cdots$};
+
+% First dashed horizontal line at t = 0.3 beta
+\draw[dashed] (-0.5,0.9) -- (6.5,0.9);
+\node[left] at (-0.5,0.9) {$t_1$};
+
+% Grey thin rectangle between sites i and i+1 at t=0.3 beta
+\fill[gray!90] (3,0.8) rectangle (4,1.0);
+\node[below] at (3.5,0.8) {$-\varepsilon H_{\ell_1}$};
+
+% Second dashed horizontal line at t_2 = 0.6 beta
+\draw[dashed] (-0.5,1.8) -- (6.5,1.8);
+\node[left] at (-0.5,1.8) {$t_2$};
+
+% Grey rectangles at t_2
+\fill[gray!90] (1,1.7) rectangle (2,1.9); % between i-2 and i-1
+\node[below] at (1.5,1.7) {$-\varepsilon H_{\ell_2}$};
+
+% Third dashed horizontal line at t_2 = 0.6 beta
+\draw[dashed] (-0.5,2.5) -- (6.5,2.5);
+\node[left] at (-0.5,2.5) {$t_3$};
+
+\fill[gray!90] (4,2.4) rectangle (5,2.6); % between i+1 and i+2
+\node[below] at (4.5,2.4) {$-\varepsilon H_{\ell_3}$};
+
+% First dashed horizontal line at t = 0.7 beta
+\draw[dashed] (-0.5,3.4) -- (6.5,3.4);
+\node[left] at (-0.5,3.4) {$t_3$};
+
+% Grey thin rectangle between sites i and i+1 at t=0.3 beta
+\fill[gray!90] (3,3.3) rectangle (4,3.5);
+\node[above] at (3.5,3.5) {$-\varepsilon H_{\ell_4}$};
+
+\end{tikzpicture}

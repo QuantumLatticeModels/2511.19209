@@ -1,0 +1,63 @@
+\def\Scale{0.6}
+\begin{tikzpicture}[scale=\Scale,transform shape]
+
+  % ===== geometry & sizes =====
+  \def\N{12}
+  \def\R{2.2}
+  \def\dwrad{0.06}
+  \def\dwroff{0.12}
+
+  % arrow dimensions
+  \def\stemw{0.08}
+  \def\stemh{0.40}
+  \def\headw{0.24}
+  \def\headh{0.28}
+  \pgfmathsetmacro{\downshift}{\stemh-\headh}
+
+  % angles for the two domain walls (before rotation)
+  \pgfmathsetmacro{\phA}{90 - (4.5-1)*360/\N}
+  \pgfmathsetmacro{\phB}{90 - (8.5-1)*360/\N}
+  \pgfmathsetmacro{\rotbase}{(180 - (\phA+\phB))/2}
+  \pgfmathsetmacro{\rot}{\rotbase - 180}
+
+  % arrow glyphs
+  \newcommand{\uparrowglyph}{%
+    \filldraw[fill=blue,draw=black,line join=round]
+      (-\stemw,-\stemh) -- (-\stemw,0) -- (-\headw,0) --
+      (0,\headh) -- (\headw,0) -- (\stemw,0) --
+      (\stemw,-\stemh) -- cycle;
+  }
+  \newcommand{\downarrowglyph}{%
+    \begin{scope}[yshift={-\downshift cm}]
+      \filldraw[fill=red,draw=black,line join=round]
+        (-\stemw,\stemh) -- (-\stemw,0) -- (-\headw,0) --
+        (0,-\headh) -- (\headw,0) -- (\stemw,0) --
+        (\stemw,\stemh) -- cycle;
+    \end{scope}
+  }
+
+  % place arrows
+  \foreach \i [evaluate=\i as \th using {\rot + 90-(\i-1)*360/\N},
+               evaluate=\th as \xx using {\R*cos(\th)},
+               evaluate=\th as \yy using {\R*sin(\th)}] in {1,2,3,4}{
+    \begin{scope}[shift={(\xx,\yy)}] \uparrowglyph \end{scope}
+  }
+  \foreach \i [evaluate=\i as \th using {\rot + 90-(\i-1)*360/\N},
+               evaluate=\th as \xx using {\R*cos(\th)},
+               evaluate=\th as \yy using {\R*sin(\th)}] in {5,6,7,8}{
+    \begin{scope}[shift={(\xx,\yy)}] \downarrowglyph \end{scope}
+  }
+  \foreach \i [evaluate=\i as \th using {\rot + 90-(\i-1)*360/\N},
+               evaluate=\th as \xx using {\R*cos(\th)},
+               evaluate=\th as \yy using {\R*sin(\th)}] in {9,10,11,12}{
+    \begin{scope}[shift={(\xx,\yy)}] \uparrowglyph \end{scope}
+  }
+
+  % domain-wall markers
+  \foreach \k [evaluate=\k as \ph using {\rot + 90-(\k-1)*360/\N},
+               evaluate=\ph as \cx using {(\R-\dwroff)*cos(\ph)},
+               evaluate=\ph as \cy using {(\R-\dwroff)*sin(\ph)}] in {4.5,8.5}{
+    \draw[draw=black,fill=green] (\cx,\cy) circle[radius=\dwrad cm];
+  }
+
+\end{tikzpicture}
